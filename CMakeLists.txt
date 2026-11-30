@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.5...3.31)
+project(perfect_pivot CXX C)
+# Mozilla's Bergamot engine (bergamot-translator), the portable build: no MKL, its own PCRE2.
+set(USE_WASM_COMPATIBLE_SOURCE ON CACHE BOOL "" FORCE)
+set(COMPILE_WASM OFF CACHE BOOL "" FORCE)
+set(COMPILE_TESTS OFF CACHE BOOL "" FORCE)
+set(COMPILE_UNIT_TESTS OFF CACHE BOOL "" FORCE)
+set(COMPILE_PYTHON OFF CACHE BOOL "" FORCE)
+set(USE_STATIC_LIBS ON CACHE BOOL "" FORCE)
+set(BUILD_ARCH x86-64 CACHE STRING "" FORCE)
+add_subdirectory(bergamot-translator)
+target_compile_definitions(ssplit PUBLIC PCRE2_STATIC)   # its own PCRE2 is the static library
+add_library(perfect_pivot SHARED src/perfect_pivot.cpp)
+target_link_libraries(perfect_pivot PRIVATE bergamot-translator)
+add_executable(pp_check src/pp_check.cpp)
+set_target_properties(perfect_pivot pp_check PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON)
