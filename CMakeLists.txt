@@ -1,5 +1,11 @@
 cmake_minimum_required(VERSION 3.5...3.31)
 project(perfect_pivot CXX C)
+# Error messages name source files from the project's folder, not with the build PC's full path.
+if(MSVC)
+  file(TO_NATIVE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/" MU_TRIM)
+  add_compile_options("/d1trimfile:${MU_TRIM}")
+  add_link_options("/PDBALTPATH:%_PDB%")
+endif()
 # Mozilla's Bergamot engine (bergamot-translator), the portable build: no MKL, its own PCRE2.
 set(USE_WASM_COMPATIBLE_SOURCE ON CACHE BOOL "" FORCE)
 set(COMPILE_WASM OFF CACHE BOOL "" FORCE)
